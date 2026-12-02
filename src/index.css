@@ -47,6 +47,8 @@
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
     --radius-box: 1rem;
+
+    --glow: 0;
 }
 
 @plugin "daisyui/theme" {
@@ -88,6 +90,8 @@
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
     --radius-box: 1rem;
+
+    --glow: 1;
 }
 
 :root {

@@ -1,5 +1,6 @@
 import React from "react";
 import { Typewriter } from "react-simple-typewriter";
+import { motion as Motion } from "motion/react";
 import { Fade } from "react-awesome-reveal";
 import { IoMdDownload } from "react-icons/io";
 import bannerRingImage from "../../../assets/banner-images/banner html, css, js, mongodb, express, react, node logo design.png";
@@ -15,6 +16,20 @@ const roles = [
   "a Full-Stack Web App Builder",
   "a TypeScript Developer",
 ];
+
+// The glow strength comes from a CSS variable (--glow) that is set inside the
+// daisyUI theme blocks: light => 0, night => 1. This works no matter how the
+// theme is switched (data-theme, toggle, system preference).
+const glow = (color, amount) =>
+  `color-mix(in oklab, var(${color}) calc(var(--glow, 0) * ${amount}%), transparent)`;
+
+// neon outline that follows the shape of the ring image
+const ringStyle = {
+  filter: `drop-shadow(0 0 6px ${glow("--color-primary", 100)}) drop-shadow(0 0 22px ${glow("--color-secondary", 100)})`,
+};
+
+// soft halo behind the ring
+const haloStyle = { backgroundColor: glow("--color-primary", 30) };
 
 const Banner = () => {
   return (
@@ -49,7 +64,7 @@ const Banner = () => {
             keep my code clean and easy to understand.
           </p>
 
-          <motion.a
+          <Motion.a
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
@@ -60,7 +75,7 @@ const Banner = () => {
           >
             <IoMdDownload size={25} />
             Resume
-          </motion.a>
+          </Motion.a>
 
           <SocialMediaIcons />
         </Fade>
@@ -69,14 +84,24 @@ const Banner = () => {
       {/* right: image content */}
       <Fade direction="right" duration={1200} triggerOnce className="flex-1">
         <div className="relative">
-          <motion.img
+          {/* dark-mode halo (static, does not rotate) */}
+          <div
+            aria-hidden="true"
+            style={haloStyle}
+            className="w-4/6 md:w-5/6 aspect-square rounded-full absolute -z-20 transform translate-x-16 md:translate-x-12 blur-3xl animate-pulse"
+          />
+
+          {/* rotating ring with dark-mode neon glow */}
+          <Motion.img
             animate={{ rotate: 360 }}
             transition={{ duration: 10, ease: "linear", repeat: Infinity }}
+            style={ringStyle}
             className="w-4/6 md:w-5/6 absolute -z-10 transform translate-x-16 md:translate-x-12"
             src={bannerRingImage}
             alt=""
             aria-hidden="true"
           />
+
           <img
             className="w-5/6 flex m-auto"
             src={bannerFormalImage}
