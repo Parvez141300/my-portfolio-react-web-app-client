@@ -17,7 +17,7 @@ const About = () => {
           <RiContactsFill size={30} />
         </span>
         <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-center flex items-center gap-2">
-          About <span className="underline text-secondary">Me</span>
+          About <span className="underline text-primary">Me</span>
         </h2>
       </div>
       <div className="flex flex-col md:flex-row justify-between items-center gap-8">

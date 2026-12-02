@@ -16,100 +16,69 @@ const Footer = () => {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const quickLinks = [
+    { id: "banner", label: "Home", icon: <FaHome /> },
+    { id: "about", label: "About", icon: <RiContactsFill /> },
+    { id: "skills", label: "Skills", icon: <FaUserGear /> },
+    { id: "educations", label: "Educations", icon: <MdOutlineMenuBook /> },
+    { id: "projects", label: "Projects", icon: <GrProjects /> },
+    { id: "contact", label: "Contact", icon: <RiContactsBook3Fill /> },
+  ];
+
+  const year = new Date().getFullYear();
+
   return (
-    <footer>
-      {/* Main Footer Section */}
+    <footer className="max-w-10/12 mx-auto space-y-6 pb-6">
+      {/* Main Footer Card */}
       <Slide direction="up" duration={1000} triggerOnce>
-        <section className="relative z-20 max-w-10/12 mx-auto bg-primary rounded-xl p-8 space-y-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-accent">
-          {/* logo, description and social media icons */}
+        <section className="bg-base-100 border border-base-300 rounded-xl shadow-lg p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Logo, description, socials */}
           <div className="space-y-4">
-            <img className="w-12" src={logo} alt={logo} />
-            <p>
-              Passionate Frontend and Mern-stack developer creating innovative
+            <img className="w-12" src={logo} alt="PHA logo" />
+            <p className="text-base-content/80">
+              Passionate Frontend and MERN-stack developer creating innovative
               web solutions. Specialized in modern technologies and responsive
               design.
             </p>
-            <SocialMediaIcons></SocialMediaIcons>
-          </div>
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <p className="font-bold">Quick Links</p>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  className="cursor-pointer flex items-center gap-1"
-                  onClick={(e) => handleSmoothScroll(e, "banner")}
-                >
-                  <FaHome />
-                  Home
-                </a>
-              </li>
-              <li>
-                <a
-                  className="cursor-pointer flex items-center gap-1"
-                  onClick={(e) => handleSmoothScroll(e, "about")}
-                >
-                  <RiContactsFill />
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  className="cursor-pointer flex items-center gap-1"
-                  onClick={(e) => handleSmoothScroll(e, "skills")}
-                >
-                  <FaUserGear />
-                  Skills
-                </a>
-              </li>
-              <li>
-                <a
-                  className="cursor-pointer  flex items-center gap-1"
-                  onClick={(e) => handleSmoothScroll(e, "educations")}
-                >
-                  <MdOutlineMenuBook />
-                  Educations
-                </a>
-              </li>
-              <li>
-                <a
-                  className="cursor-pointer flex items-center gap-1"
-                  onClick={(e) => handleSmoothScroll(e, "projects")}
-                >
-                  <GrProjects />
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a
-                  className="cursor-pointer  flex items-center gap-1"
-                  onClick={(e) => handleSmoothScroll(e, "contact")}
-                >
-                  <RiContactsBook3Fill />
-                  Contact
-                </a>
-              </li>
-            </ul>
+            <SocialMediaIcons />
           </div>
 
-          {/* Location & other link */}
+          {/* Quick Links */}
+          <nav className="space-y-4" aria-label="Quick links">
+            <p className="font-bold">Quick Links</p>
+            <ul className="space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    onClick={(e) => handleSmoothScroll(e, link.id)}
+                    className="cursor-pointer flex items-center gap-2 text-base-content/80 hover:text-primary transition-colors"
+                  >
+                    <span aria-hidden="true">{link.icon}</span>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Other Links + Address */}
           <div className="space-y-4">
-            <div className="space-y-4">
+            <div className="space-y-3">
               <p className="font-bold">Other Links</p>
               <ul>
                 <li>
                   <a
-                    className="cursor-pointer flex items-center gap-1"
+                    className="flex items-center gap-2 text-base-content/80 hover:text-primary transition-colors"
                     href="https://parvez-hossain-alif.netlify.app/assets/cv/parvez%20cv.pdf"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <IoMdDownload />
+                    <IoMdDownload aria-hidden="true" />
                     Download CV
                   </a>
                 </li>
@@ -117,52 +86,62 @@ const Footer = () => {
             </div>
             <div className="space-y-2">
               <p className="font-bold">Address</p>
-              <p className="flex items-center gap-1">
-                <TbAddressBook size={20} />
+              <p className="flex items-center gap-2 text-base-content/80">
+                <TbAddressBook size={20} aria-hidden="true" />
                 Tongi, Gazipur, Dhaka
               </p>
             </div>
           </div>
 
-          {/* Contact */}
+          {/* Contact Info */}
           <div className="space-y-4">
             <p className="font-bold">Contact Info</p>
-            <div className="space-y-4">
-              <p className="flex items-center gap-1">
-                <HiOutlineDevicePhoneMobile size={20} />
-                <a href="tel:+8801743063201">+880 1743063201</a>
-              </p>
-              <p className="flex items-center gap-1">
-                <HiOutlineDevicePhoneMobile size={20} />
-                <a href="tel:+8801872243808">+880 1872243808</a>
-              </p>
-              <p className="flex items-center gap-1">
-                <FaBusinessTime size={20} />
+            <ul className="space-y-3">
+              <li>
+                <a
+                  href="tel:+8801743063201"
+                  className="flex items-center gap-2 text-base-content/80 hover:text-primary transition-colors"
+                >
+                  <HiOutlineDevicePhoneMobile size={20} aria-hidden="true" />
+                  +880 1743063201
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+8801872243808"
+                  className="flex items-center gap-2 text-base-content/80 hover:text-primary transition-colors"
+                >
+                  <HiOutlineDevicePhoneMobile size={20} aria-hidden="true" />
+                  +880 1872243808
+                </a>
+              </li>
+              <li className="flex items-center gap-2 text-base-content/80">
+                <FaBusinessTime size={20} aria-hidden="true" />
                 Available for work
-              </p>
-            </div>
+              </li>
+            </ul>
           </div>
         </section>
       </Slide>
 
-      {/* Footer Bottom Section */}
-      <section className="bg-secondary z-10 -mt-64 pt-72 pb-7 mx-auto text-accent">
-        <div className="z-20 w-11/12 md:w-10/12 mx-auto">
-          <div className="flex justify-between items-center">
-            <p className="text-center">
-              © 2025 Developed by Parvez Hossain Alif
-            </p>
-            <Fade>
-              <a
-                onClick={(e) => handleSmoothScroll(e, "banner")}
-                className="btn btn-primary rounded-lg"
-              >
-                <FaArrowCircleUp size={20} />
-              </a>
-            </Fade>
-          </div>
+      {/* Bottom Bar */}
+      <div className="border-t border-base-300 pt-6">
+        <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-4">
+          <p className="text-center text-base-content/70 text-sm">
+            © {year} Developed by Parvez Hossain Alif
+          </p>
+          <Fade>
+            <button
+              type="button"
+              onClick={(e) => handleSmoothScroll(e, "banner")}
+              aria-label="Scroll to top"
+              className="btn btn-primary rounded-lg"
+            >
+              <FaArrowCircleUp size={20} />
+            </button>
+          </Fade>
         </div>
-      </section>
+      </div>
     </footer>
   );
 };

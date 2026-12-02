@@ -44,7 +44,7 @@ const RootLayout = () => {
       {/* scroll progress */}
       <ScrollProgressBar></ScrollProgressBar>
       {/* nav bar start */}
-      <nav className="fixed w-full z-50 backdrop-blur-lg bg-secondary/50 py-3">
+      <nav className="fixed w-full z-50 backdrop-blur-lg py-3 shadow-xl">
         <Slide direction="down" duration={1500}>
           <NavBar></NavBar>
         </Slide>

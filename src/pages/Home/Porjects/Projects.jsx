@@ -151,7 +151,7 @@ const Projects = () => {
           <GrProjects size={20} />
         </span>
         <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-center flex items-center gap-2">
-          My <span className="underline text-secondary">Projects</span>
+          My <span className="underline text-primary">Projects</span>
         </h2>
       </div>
 

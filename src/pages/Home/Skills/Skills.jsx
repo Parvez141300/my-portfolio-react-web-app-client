@@ -1,5 +1,7 @@
 import React from "react";
 import CountUp from "react-countup";
+import ProgressBar from "@ramonak/react-progress-bar";
+import { Slide } from "react-awesome-reveal";
 import {
   FaCode,
   FaCss3Alt,
@@ -10,8 +12,11 @@ import {
   FaHtml5,
   FaNodeJs,
   FaReact,
+  FaTable,
   FaTools,
+  FaUserShield,
   FaWordpress,
+  FaWpforms,
 } from "react-icons/fa";
 import { FaCirclePlus, FaUserGear } from "react-icons/fa6";
 import {
@@ -32,200 +37,291 @@ import {
   SiMongodb,
   SiNetlify,
   SiPixlr,
+  SiPostgresql,
+  SiPrisma,
+  SiReactquery,
+  SiRender,
+  SiTypescript,
+  SiVercel,
+  SiZod,
 } from "react-icons/si";
-import ProgressBar from "@ramonak/react-progress-bar";
 import { AiTwotoneApi } from "react-icons/ai";
 import { IoCloudDoneSharp } from "react-icons/io5";
 import { VscVscode } from "react-icons/vsc";
-import { Slide } from "react-awesome-reveal";
+import { LuLibraryBig } from "react-icons/lu";
+
+const ICON_SIZE = 20;
+
+/* ---------- DATA ---------- */
+
+const frontEndSkills = [
+  {
+    skill: "HTML",
+    icon: <FaHtml5 size={ICON_SIZE} />,
+    percentage: 95,
+    color: "#e34f26",
+  },
+  {
+    skill: "CSS",
+    icon: <FaCss3Alt size={ICON_SIZE} />,
+    percentage: 85,
+    color: "#264de4",
+  },
+  {
+    skill: "Tailwind",
+    icon: <RiTailwindCssFill size={ICON_SIZE} />,
+    percentage: 95,
+    color: "#38b2ac",
+  },
+  {
+    skill: "DaisyUI",
+    icon: <SiDaisyui size={ICON_SIZE} />,
+    percentage: 75,
+    color: "#f0abfc",
+  },
+  {
+    skill: "JavaScript",
+    icon: <SiJavascript size={ICON_SIZE} />,
+    percentage: 70,
+    color: "#f7df1e",
+  },
+  {
+    skill: "TypeScript",
+    icon: <SiTypescript size={ICON_SIZE} />,
+    percentage: 65,
+    color: "#3178C6",
+  },
+  {
+    skill: "React.js",
+    icon: <FaReact size={ICON_SIZE} />,
+    percentage: 85,
+    color: "#61dafb",
+  },
+  {
+    skill: "Next.js",
+    icon: <RiNextjsFill size={ICON_SIZE} />,
+    percentage: 75,
+    color: "#6b7280",
+  },
+];
+
+// NEW category: data fetching, forms, tables & validation
+const librarySkills = [
+  {
+    skill: "TanStack Query",
+    icon: <SiReactquery size={ICON_SIZE} />,
+    percentage: 75,
+    color: "#FF4154",
+  },
+  {
+    skill: "TanStack Form",
+    icon: <FaWpforms size={ICON_SIZE} />,
+    percentage: 65,
+    color: "#F97316",
+  },
+  {
+    skill: "TanStack Table",
+    icon: <FaTable size={ICON_SIZE} />,
+    percentage: 65,
+    color: "#EAB308",
+  },
+  {
+    skill: "Zod Validation",
+    icon: <SiZod size={ICON_SIZE} />,
+    percentage: 70,
+    color: "#3E67B1",
+  },
+];
+
+const deploymentSkills = [
+  {
+    skill: "Vercel (Frontend)",
+    icon: <SiVercel size={ICON_SIZE} />,
+    percentage: 90,
+    color: "#6b7280",
+  },
+  {
+    skill: "Render (Backend)",
+    icon: <SiRender size={ICON_SIZE} />,
+    percentage: 80,
+    color: "#46E3B7",
+  },
+  {
+    skill: "Netlify",
+    icon: <SiNetlify size={ICON_SIZE} />,
+    percentage: 95,
+    color: "#00C7B7",
+  },
+  {
+    skill: "Firebase",
+    icon: <SiFirebase size={ICON_SIZE} />,
+    percentage: 80,
+    color: "#FFCA28",
+  },
+  {
+    skill: "Cloudinary",
+    icon: <SiCloudinary size={ICON_SIZE} />,
+    percentage: 75,
+    color: "#FF5C8D",
+  },
+];
+
+const designSkills = [
+  {
+    skill: "Figma",
+    icon: <FaFigma size={ICON_SIZE} />,
+    percentage: 80,
+    color: "#F24E1E",
+  },
+  {
+    skill: "Pixso",
+    icon: <SiPixlr size={ICON_SIZE} />,
+    percentage: 75,
+    color: "#FFCD00",
+  },
+];
+
+const backEndSkills = [
+  {
+    skill: "Node.js",
+    icon: <FaNodeJs size={ICON_SIZE} />,
+    percentage: 60,
+    color: "#68A063",
+  },
+  {
+    skill: "Express.js",
+    icon: <SiExpress size={ICON_SIZE} />,
+    percentage: 70,
+    color: "#6b7280",
+  },
+  {
+    skill: "API",
+    icon: <AiTwotoneApi size={ICON_SIZE} />,
+    percentage: 80,
+    color: "#FF6B00",
+  },
+];
+
+const databaseSkills = [
+  {
+    skill: "PostgreSQL",
+    icon: <SiPostgresql size={ICON_SIZE} />,
+    percentage: 70,
+    color: "#336791",
+  },
+  {
+    skill: "Prisma ORM",
+    icon: <SiPrisma size={ICON_SIZE} />,
+    percentage: 70,
+    color: "#5A67D8",
+  },
+  {
+    skill: "MongoDB",
+    icon: <SiMongodb size={ICON_SIZE} />,
+    percentage: 80,
+    color: "#4DB33D",
+  },
+];
+
+const authenticationSkills = [
+  {
+    skill: "Better Auth",
+    icon: <FaUserShield size={ICON_SIZE} />,
+    percentage: 70,
+    color: "#6366F1",
+  },
+  {
+    skill: "Firebase Auth",
+    icon: <SiFirebase size={ICON_SIZE} />,
+    percentage: 75,
+    color: "#FFCA28",
+  },
+];
+
+const toolSkills = [
+  {
+    skill: "Github",
+    icon: <FaGithub size={ICON_SIZE} />,
+    percentage: 50,
+    color: "#6b7280",
+  },
+  {
+    skill: "VS Code",
+    icon: <VscVscode size={ICON_SIZE} />,
+    percentage: 70,
+    color: "#007ACC",
+  },
+];
+
+const additionalSkills = [
+  {
+    skill: "Wordpress",
+    icon: <FaWordpress size={ICON_SIZE} />,
+    percentage: 90,
+    color: "#21759B",
+  },
+  {
+    skill: "Elementor",
+    icon: <FaElementor size={ICON_SIZE} />,
+    percentage: 95,
+    color: "#80B0E0",
+  },
+  {
+    skill: "Photoshop",
+    icon: <SiAdobephotoshop size={ICON_SIZE} />,
+    percentage: 65,
+    color: "#31A8FF",
+  },
+  {
+    skill: "Illustrator",
+    icon: <SiAdobeillustrator size={ICON_SIZE} />,
+    percentage: 75,
+    color: "#FF9A00",
+  },
+];
+
+/* ---------- REUSABLE PIECES ---------- */
+
+const SkillBar = ({ skill, icon, percentage, color }) => (
+  <div className="space-y-2">
+    <div className="flex justify-between items-center">
+      <div className="flex items-center gap-2">
+        {icon}
+        {skill}
+      </div>
+      <p>
+        <CountUp start={0} end={percentage} duration={5} enableScrollSpy />%
+      </p>
+    </div>
+    <ProgressBar
+      completed={percentage}
+      bgColor={color}
+      labelColor="#ffffff"
+      animateOnRender
+      maxCompleted={100}
+      transitionDuration="4s"
+      transitionTimingFunction="ease-in-out"
+    />
+  </div>
+);
+
+const SkillCategory = ({ title, icon, skills }) => (
+  <div className="space-y-5">
+    <div className="flex items-center gap-2">
+      <div className="bg-primary p-2 rounded-lg text-primary-content">
+        {icon}
+      </div>
+      <span className="text-xl font-bold">{title}</span>
+    </div>
+    {skills.map((item) => (
+      <SkillBar key={item.skill} {...item} />
+    ))}
+  </div>
+);
+
+/* ---------- COMPONENT ---------- */
 
 const Skills = () => {
-  // front end skills
-  const frontEndSkills = [
-    {
-      id: 1,
-      skill: "HTML",
-      icon: <FaHtml5 size={20} />,
-      percentage: 95,
-      color: "#e34f26",
-    },
-    {
-      id: 2,
-      skill: "CSS",
-      icon: <FaCss3Alt size={20} />,
-      percentage: 85,
-      color: "#264de4",
-    },
-    {
-      id: 3,
-      skill: "Tailwind",
-      icon: <RiTailwindCssFill size={20} />,
-      percentage: 95,
-      color: "#38b2ac",
-    },
-    {
-      id: 4,
-      skill: "DaisyUI",
-      icon: <SiDaisyui size={20} />,
-      percentage: 75,
-      color: "#f0abfc",
-    },
-    {
-      id: 5,
-      skill: "JavaScript",
-      icon: <SiJavascript size={20} />,
-      percentage: 70,
-      color: "#f7df1e",
-    },
-    {
-      id: 6,
-      skill: "React.js",
-      icon: <FaReact size={20} />,
-      percentage: 85,
-      color: "#61dafb",
-    },
-    {
-      id: 7,
-      skill: "Next.js",
-      icon: <RiNextjsFill size={20} />,
-      percentage: 70,
-      color: "#000000",
-    },
-  ];
-  // deployment skills
-  const deploymentSkills = [
-    {
-      id: 8,
-      skill: "Firebase",
-      icon: <SiFirebase size={20} />,
-      percentage: 80,
-      color: "#FFCA28",
-    },
-    {
-      id: 9,
-      skill: "Netlify",
-      icon: <SiNetlify size={20} />,
-      percentage: 95,
-      color: "#00C7B7",
-    },
-    {
-      id: 10,
-      skill: "Cloudinary",
-      icon: <SiCloudinary size={20} />,
-      percentage: 75,
-      color: "#FF5C8D",
-    },
-  ];
-  // design skills
-  const designSkills = [
-    {
-      id: 11,
-      skill: "Figma",
-      icon: <FaFigma size={20} />,
-      percentage: 80,
-      color: "#F24E1E",
-    },
-    {
-      id: 12,
-      skill: "Pixso",
-      icon: <SiPixlr size={20} />,
-      percentage: 75,
-      color: "#FFCD00",
-    },
-  ];
-  // back end skills
-  const backEndSkills = [
-    {
-      id: 13,
-      skill: "Node.js",
-      icon: <FaNodeJs size={20} />,
-      percentage: 60,
-      color: "#68A063",
-    },
-    {
-      id: 14,
-      skill: "Express.js",
-      icon: <SiExpress size={20} />,
-      percentage: 70,
-      color: "#000000",
-    },
-    {
-      id: 15,
-      skill: "API",
-      icon: <AiTwotoneApi size={20} />,
-      percentage: 80,
-      color: "#FF6B00",
-    },
-  ];
-  // database skills
-  const databaseSkills = [
-    {
-      id: 16,
-      skill: "MongoDB",
-      icon: <SiMongodb size={20} />,
-      percentage: 80,
-      color: "#4DB33D",
-    },
-  ];
-  // authentication skills
-  const authenticationSkills = [
-    {
-      id: 17,
-      skill: "Firebase",
-      icon: <SiFirebase size={20} />,
-      percentage: 75,
-      color: "#FFCA28",
-    },
-  ];
-  // tool skills
-  const toolSkills = [
-    {
-      id: 18,
-      skill: "Github",
-      icon: <FaGithub size={20} />,
-      percentage: 50,
-      color: "#181717",
-    },
-    {
-      id: 19,
-      skill: "VS Code",
-      icon: <VscVscode size={20} />,
-      percentage: 70,
-      color: "#007ACC",
-    },
-  ];
-  // additional skills
-  const additionalSkills = [
-    {
-      id: 20,
-      skill: "Wordpress",
-      icon: <FaWordpress size={20} />,
-      percentage: 90,
-      color: "#21759B",
-    },
-    {
-      id: 21,
-      skill: "Elementor",
-      icon: <FaElementor size={20} />,
-      percentage: 95,
-      color: "#80B0E0",
-    },
-    {
-      id: 22,
-      skill: "Photoshop",
-      icon: <SiAdobephotoshop size={20} />,
-      percentage: 65,
-      color: "#31A8FF",
-    },
-    {
-      id: 23,
-      skill: "Illustrator",
-      icon: <SiAdobeillustrator size={20} />,
-      percentage: 75,
-      color: "#FF9A00",
-    },
-  ];
-
   return (
     <div
       id="skills"
@@ -236,338 +332,65 @@ const Skills = () => {
           <FaUserGear size={30} />
         </span>
         <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-center flex items-center gap-2">
-          Technical <span className="underline text-secondary">Skills</span>
+          Technical <span className="underline text-primary">Skills</span>
         </h2>
       </div>
-      {/* skill cards container */}
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        {/* front end & deploy & design skills */}
+        {/* left column */}
         <Slide direction="left" duration={1000}>
           <div className="space-y-8">
-            {/* front end */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <FaCode size={30} />
-                </div>
-                <span className="text-xl font-bold">Frontend Development</span>
-              </div>
-
-              {/* progress bar cards */}
-              {frontEndSkills.map(({ id, skill, icon, percentage, color }) => (
-                <div key={id} className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2">
-                      {icon}
-                      {skill}
-                    </div>
-                    <p>
-                      <CountUp
-                        start={0}
-                        end={percentage}
-                        duration={5}
-                        enableScrollSpy={true}
-                      />
-                      %
-                    </p>
-                  </div>
-                  {/* progress bar */}
-                  <ProgressBar
-                    completed={percentage}
-                    bgColor={color}
-                    labelColor="#ffffff"
-                    animateOnRender
-                    maxCompleted={100}
-                    transitionDuration="4s"
-                    transitionTimingFunction="ease-in-out"
-                  />
-                </div>
-              ))}
-            </div>
-            {/* deploy */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <IoCloudDoneSharp size={30} />
-                </div>
-                <span className="text-xl font-bold">Deploy and upload</span>
-              </div>
-
-              {deploymentSkills.map(
-                ({ id, skill, icon, percentage, color }) => (
-                  <div key={id} className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2">
-                        {icon}
-                        {skill}
-                      </div>
-                      <p>
-                        <CountUp
-                          start={0}
-                          end={percentage}
-                          duration={5}
-                          enableScrollSpy={true}
-                        />
-                        %
-                      </p>
-                    </div>
-                    {/* progress bar */}
-                    <ProgressBar
-                      completed={percentage}
-                      bgColor={color}
-                      labelColor="#ffffff"
-                      animateOnRender
-                      maxCompleted={100}
-                      transitionDuration="4s"
-                      transitionTimingFunction="ease-in-out"
-                    />
-                  </div>
-                )
-              )}
-            </div>
-            {/* design */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <SiMaterialdesignicons size={30} />
-                </div>
-                <span className="text-xl font-bold">Web app design</span>
-              </div>
-              {designSkills.map(({ id, skill, icon, percentage, color }) => (
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2">
-                      {icon}
-                      {skill}
-                    </div>
-                    <p>
-                      <CountUp
-                        start={0}
-                        end={percentage}
-                        duration={5}
-                        enableScrollSpy={true}
-                      />
-                      %
-                    </p>
-                  </div>
-                  {/* progress bar */}
-                  <ProgressBar
-                    completed={percentage}
-                    bgColor={color}
-                    labelColor="#ffffff"
-                    animateOnRender
-                    maxCompleted={100}
-                    transitionDuration="4s"
-                    transitionTimingFunction="ease-in-out"
-                  />
-                </div>
-              ))}
-            </div>
+            <SkillCategory
+              title="Frontend Development"
+              icon={<FaCode size={30} />}
+              skills={frontEndSkills}
+            />
+            <SkillCategory
+              title="Libraries & Validation"
+              icon={<LuLibraryBig size={30} />}
+              skills={librarySkills}
+            />
+            <SkillCategory
+              title="Deploy and upload"
+              icon={<IoCloudDoneSharp size={30} />}
+              skills={deploymentSkills}
+            />
+            <SkillCategory
+              title="Web app design"
+              icon={<SiMaterialdesignicons size={30} />}
+              skills={designSkills}
+            />
           </div>
         </Slide>
 
-        {/* back end & database & authentication & deploy skills & additional skills */}
+        {/* right column */}
         <Slide direction="right" duration={1000}>
-          <div className="space-y-7">
-            {/* back end */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <RiSendBackward size={30} />
-                </div>
-                <span className="text-xl font-bold">Back Development</span>
-              </div>
-
-              {backEndSkills.map(({ id, skill, icon, percentage, color }) => (
-                <div key={id} className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2">
-                      {icon}
-                      {skill}
-                    </div>
-                    <p>
-                      <CountUp
-                        start={0}
-                        end={percentage}
-                        duration={5}
-                        enableScrollSpy={true}
-                      />
-                      %
-                    </p>
-                  </div>
-                  {/* progress bar */}
-                  <ProgressBar
-                    completed={percentage}
-                    bgColor={color}
-                    labelColor="#ffffff"
-                    animateOnRender
-                    maxCompleted={100}
-                    transitionDuration="4s"
-                    transitionTimingFunction="ease-in-out"
-                  />
-                </div>
-              ))}
-            </div>
-            {/* database */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <FaDatabase size={30} />
-                </div>
-                <span className="text-xl font-bold">Database & storage</span>
-              </div>
-
-              {databaseSkills.map(({ id, icon, skill, percentage, color }) => (
-                <div key={id} className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2">
-                      {icon}
-                      {skill}
-                    </div>
-                    <p>
-                      <CountUp
-                        start={0}
-                        end={percentage}
-                        duration={5}
-                        enableScrollSpy={true}
-                      />
-                      %
-                    </p>
-                  </div>
-                  {/* progress bar */}
-                  <ProgressBar
-                    completed={percentage}
-                    bgColor={color}
-                    labelColor="#ffffff"
-                    animateOnRender
-                    maxCompleted={100}
-                    transitionDuration="4s"
-                    transitionTimingFunction="ease-in-out"
-                  />
-                </div>
-              ))}
-            </div>
-            {/* authentication */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <RiUserSearchFill size={30} />
-                </div>
-                <span className="text-xl font-bold">Authentication</span>
-              </div>
-
-              {authenticationSkills.map(
-                ({ id, icon, skill, percentage, color }) => (
-                  <div key={id} className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2">
-                        {icon}
-                        {skill}
-                      </div>
-                      <p>
-                        <CountUp
-                          start={0}
-                          end={percentage}
-                          duration={5}
-                          enableScrollSpy={true}
-                        />
-                        %
-                      </p>
-                    </div>
-                    {/* progress bar */}
-                    <ProgressBar
-                      completed={percentage}
-                      bgColor={color}
-                      labelColor="#ffffff"
-                      animateOnRender
-                      maxCompleted={100}
-                      transitionDuration="4s"
-                      transitionTimingFunction="ease-in-out"
-                    />
-                  </div>
-                )
-              )}
-            </div>
-            {/* tools */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <FaTools size={30} />
-                </div>
-                <span className="text-xl font-bold">Tools</span>
-              </div>
-
-              {toolSkills.map(({ id, icon, skill, percentage, color }) => (
-                <div key={id} className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2">
-                      {icon}
-                      {skill}
-                    </div>
-                    <p>
-                      <CountUp
-                        start={0}
-                        end={percentage}
-                        duration={5}
-                        enableScrollSpy={true}
-                      />
-                      %
-                    </p>
-                  </div>
-                  {/* progress bar */}
-                  <ProgressBar
-                    completed={percentage}
-                    bgColor={color}
-                    labelColor="#ffffff"
-                    animateOnRender
-                    maxCompleted={100}
-                    transitionDuration="4s"
-                    transitionTimingFunction="ease-in-out"
-                  />
-                </div>
-              ))}
-            </div>
-            {/* Additional skill */}
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-primary p-2 rounded-lg text-white">
-                  <FaCirclePlus size={30} />
-                </div>
-                <span className="text-xl font-bold">Additional Skills</span>
-              </div>
-
-              {additionalSkills.map(
-                ({ id, icon, skill, percentage, color }) => (
-                  <div key={id} className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2">
-                        {icon}
-                        {skill}
-                      </div>
-                      <p>
-                        <CountUp
-                          start={0}
-                          end={percentage}
-                          duration={5}
-                          enableScrollSpy={true}
-                        />
-                        %
-                      </p>
-                    </div>
-                    {/* progress bar */}
-                    <ProgressBar
-                      completed={percentage}
-                      bgColor={color}
-                      labelColor="#ffffff"
-                      animateOnRender
-                      maxCompleted={100}
-                      transitionDuration="4s"
-                      transitionTimingFunction="ease-in-out"
-                    />
-                  </div>
-                )
-              )}
-            </div>
+          <div className="space-y-8">
+            <SkillCategory
+              title="Backend Development"
+              icon={<RiSendBackward size={30} />}
+              skills={backEndSkills}
+            />
+            <SkillCategory
+              title="Database & ORM"
+              icon={<FaDatabase size={30} />}
+              skills={databaseSkills}
+            />
+            <SkillCategory
+              title="Authentication"
+              icon={<RiUserSearchFill size={30} />}
+              skills={authenticationSkills}
+            />
+            <SkillCategory
+              title="Tools"
+              icon={<FaTools size={30} />}
+              skills={toolSkills}
+            />
+            <SkillCategory
+              title="Additional Skills"
+              icon={<FaCirclePlus size={30} />}
+              skills={additionalSkills}
+            />
           </div>
         </Slide>
       </div>

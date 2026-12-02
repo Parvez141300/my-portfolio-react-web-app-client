@@ -66,7 +66,7 @@ const Contact = () => {
           <RiContactsBook3Fill size={30} />
         </span>
         <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-center flex items-center gap-2">
-          Contact <span className="underline text-secondary">Me</span>
+          Contact <span className="underline text-primary">Me</span>
         </h2>
       </div>
 
