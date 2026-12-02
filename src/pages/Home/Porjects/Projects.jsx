@@ -4,21 +4,64 @@ import { GrProjects } from "react-icons/gr";
 import project1 from "../../../assets/projects-images/porject-1.png";
 import project2 from "../../../assets/projects-images/project-2.png";
 import project3 from "../../../assets/projects-images/project-3.png";
+import project4 from "../../../assets/projects-images/project-4.png";
 import { Fade } from "react-awesome-reveal";
 import ProjectCard from "./Shared/PorjectCard";
 import ModalCard from "./Shared/ModalCard";
 
 const Projects = () => {
-  const [showModal, setShowModal] = useState(false);
   const [modalContent, setModalContent] = useState({});
   console.log("modal content", modalContent);
   const projects = [
+    {
+      id: "project-4",
+      title: "Zentro - HR & Payroll ERP SaaS Platform",
+      description:
+        "A modern HR & Payroll ERP platform to manage employees, attendance, leave, payroll, and workforce analytics in one secure system.",
+      image: project4,
+      category: "Full-Stack",
+      techStack: [
+        "Next.js",
+        "React.js",
+        "Express.js",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Better Auth",
+        "TanStack Query",
+        "Shadcn UI",
+        "Tailwind CSS",
+        "Stripe",
+        "SSLCommerz",
+        "More+",
+      ],
+      features: [
+        "Role-based access control (RBAC) with 5 distinct user roles",
+        "Individual profile models per role with role-specific data",
+        "Complex relational database design using Prisma + PostgreSQL",
+        "Full-stack REST API design with Express.js",
+        "Modern React UI with Shadcn UI + Tailwind CSS",
+        "Server state management with TanStack Query (caching, mutations)",
+        "Form validation & submission with TanStack Form",
+        "Secure authentication & sessions with Better Auth",
+        "Payment processing via Stripe (international) and SSLCommerz (Bangladesh)",
+        "Payslip generation with React PDF and email delivery via Node Mailer",
+        "Reusable data tables powered by TanStack Table",
+      ],
+      links: {
+        live: "https://zentro-hr-payroll-sass-erp-client.vercel.app",
+        code: "https://github.com/Parvez141300/zentro-hr-payroll-sass-erp-client",
+      },
+      icons: {
+        live: <FaExternalLinkAlt />,
+        code: <FaGithub />,
+      },
+    },
     {
       id: "project-1",
       title: "CodeStack - A online discussion web application",
       description:
         "A MERN-stack platform connecting learning coding technology in depth.",
-      image: project1, // import or path of project1
+      image: project1,
       category: "Full-Stack",
       techStack: [
         "React.js",
@@ -96,11 +139,13 @@ const Projects = () => {
   const handlePopup = (id) => {
     console.log("popup id:", id);
     const matchedProject = projects.find((p) => p.id === id);
-    setShowModal((prv) => !prv);
     setModalContent(matchedProject);
   };
   return (
-    <div id="projects" className="max-w-10/12 mx-auto space-y-8 md:space-y-12 min-h-[100vh-73px]">
+    <div
+      id="projects"
+      className="max-w-10/12 mx-auto space-y-8 md:space-y-12 min-h-[100vh-73px]"
+    >
       <div className="flex justify-center items-center gap-2">
         <span className="text-secondary">
           <GrProjects size={20} />
@@ -111,7 +156,7 @@ const Projects = () => {
       </div>
 
       {/* project card container */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
         {projects.map((project) => (
           <ProjectCard
             key={project.id}

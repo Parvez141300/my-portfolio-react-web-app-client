@@ -10,9 +10,9 @@
 @plugin "daisyui/theme" {
     name: "light";
     default: true;
-    --color-primary: #0891B2;
+    --color-primary: #F96C00;
     /* A deeper, more trustworthy teal */
-    --color-secondary: #0EA5E9;
+    --color-secondary: #F96C00;
     /* A clear, professional sky blue */
     --color-accent: #1E293B;
     /* A very dark blue-gray (almost black) */
