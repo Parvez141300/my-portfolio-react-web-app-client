@@ -1,8 +1,7 @@
 import React from "react";
 import { RiContactsFill } from "react-icons/ri";
-import { IoBookSharp, IoGameController } from "react-icons/io5";
+import { IoBookSharp, IoCodeSharp, IoGameController } from "react-icons/io5";
 import { FaMusic } from "react-icons/fa";
-import { FaEarthAmericas } from "react-icons/fa6";
 import { BiSolidCameraMovie } from "react-icons/bi";
 import { Fade, Zoom } from "react-awesome-reveal";
 import formalPhoto from "../../../assets/formal-photo/my passport pic transparent bg.png";
@@ -23,27 +22,34 @@ const About = () => {
       </div>
       <div className="flex flex-col md:flex-row justify-between items-center gap-8">
         <Zoom>
-          <div className="w-full bg-gradient-to-t from-primary to-secondary rounded-2xl rotate-2 hover:rotate-0 transition-all duration-500 border-r-12 border-b-12 hover:border-0 border-primary">
+          <div className="w-full rounded-2xl rotate-2 hover:rotate-0 transition-all duration-500 border-r-1 border-b-1 hover:border-0 border-primary">
             <img
-              className="w-full rounded-b-2xl"
+              className="w-full rounded-b-xl"
               src={formalPhoto}
-              alt={'formalPhoto'}
+              alt={"formalPhoto"}
             />
           </div>
         </Zoom>
         <div className="space-y-5">
           <p>
-            Hello! I'm Parvez Hossain Alif a passionate{" "}
-            <strong>Frontend Developer</strong> from{" "}
-            <strong>Gazipur, Dhaka.</strong> I have strong foundation in HTML,
-            CSS, JavaScript, React.js, MongoDB, Express.js, Node.js. I love
-            transforming creative ideas into responsive, user-friendly web
-            application and constantly learning new technologies.
+            I am a passionate and motivated Frontend Developer with a strong
+            foundation in Next.js, React.js, Express.js, Prisma PostgreSQL,
+            MongoDB and other technologies. I am eager to create dynamic,
+            responsive and user friendly interfaces and grow by contributing to
+            a development team. Committed to continuous learning of new
+            technologies and apply on project. My long-term goal is to become a
+            DevOps Engineer.
           </p>
           <div>
             <p>When I'm not coding, you'll find me:</p>
             <Fade cascade damping={0.2}>
               <ul>
+                <li>
+                  <strong className="flex items-center gap-2">
+                    <IoCodeSharp /> Coding
+                  </strong>{" "}
+                  – Learning and studying programming
+                </li>
                 <li>
                   <strong className="flex items-center gap-2">
                     <IoBookSharp /> Reading
@@ -61,13 +67,6 @@ const About = () => {
                     <FaMusic /> Music
                   </strong>{" "}
                   – Listening to bangla, english songs.
-                </li>
-                <li>
-                  <strong className="flex items-center gap-2">
-                    <FaEarthAmericas /> Travel
-                  </strong>{" "}
-                  – Love to travel to my village, Cox's bazar, Rangamati, Sylhet
-                  etc.
                 </li>
                 <li>
                   <strong className="flex items-center gap-2">
