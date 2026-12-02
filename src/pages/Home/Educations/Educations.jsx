@@ -6,12 +6,12 @@ import {
   FaUserGraduate,
 } from "react-icons/fa";
 import { MdGrade, MdOutlineMenuBook } from "react-icons/md";
-import { SlCalender } from "react-icons/sl";
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
+import { Fade } from "react-awesome-reveal";
 
 const Educations = () => {
   const educations = [
@@ -51,59 +51,69 @@ const Educations = () => {
   return (
     <div
       id="educations"
-      className="max-w-10/12 mx-auto space-y-8 md:space-y-12 min-h-[100vh-73px]"
+      className="max-w-10/12 mx-auto space-y-8 md:space-y-12 min-h-[calc(100vh-73px)]"
     >
-      <div className="flex justify-center items-center gap-2">
-        <span className="text-secondary">
-          <MdOutlineMenuBook size={30} />
-        </span>
-        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-center flex items-center gap-2">
-          My <span className="underline text-secondary">Education</span>
-        </h2>
-      </div>
+      <Fade direction="down" triggerOnce>
+        <div className="flex justify-center items-center gap-2">
+          <span className="text-secondary">
+            <MdOutlineMenuBook size={30} />
+          </span>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-center flex items-center gap-2">
+            My <span className="underline text-secondary">Education</span>
+          </h2>
+        </div>
+      </Fade>
 
       <VerticalTimeline className="!m-0">
         {educations.map((education) => (
           <VerticalTimelineElement
-            key={education?.id}
+            key={education.id}
             className="vertical-timeline-element--education"
             contentStyle={{
-              background: "var(--color-primary)", // তুমি চাইলে hex ব্যবহার করো: '#0ea5e9'
-              color: "#fff",
+              background: "var(--fallback-b1, oklch(var(--b1) / 1))",
+              color: "var(--fallback-bc, oklch(var(--bc) / 1))",
               padding: "1.25rem",
               borderRadius: "0.75rem",
+              boxShadow: "0 4px 10px -2px rgba(0, 0, 0, 0.15)",
             }}
             contentArrowStyle={{
-              borderRight: "7px solid  var(--color-primary)",
+              borderRight: "7px solid var(--fallback-b1, oklch(var(--b1) / 1))",
             }}
-            date={education?.duration}
-            dateClassName="text-accent"
-            iconStyle={{ background: "rgb(33, 150, 243)", color: "#fff" }}
+            date={education.duration}
+            dateClassName="text-accent font-semibold"
+            iconStyle={{
+              background: "var(--fallback-s, oklch(var(--s) / 1))",
+              color: "var(--fallback-sc, oklch(var(--sc) / 1))",
+            }}
             icon={<FaUserGraduate size={20} />}
           >
             <div className="space-y-2">
               <h3 className="vertical-timeline-element-title text-xl flex items-center gap-2 font-bold">
                 <FaUniversity />
-                {education?.institute}
+                {education.institute}
               </h3>
               <h4 className="vertical-timeline-element-subtitle text-sm flex items-center gap-2">
-                <FaUserGraduate size={15} /> {education?.level}
+                <FaUserGraduate size={15} /> {education.level}
               </h4>
-              <p className="text-justify">{education?.description}</p>
-              <div className="space-y-2 mt-2">
+              <p className="text-justify">{education.description}</p>
+
+              <div className="flex flex-wrap gap-2 mt-2">
                 <span className="badge badge-secondary flex items-center gap-2 h-fit">
-                  <FaLayerGroup /> Group: {education?.group}
+                  <FaLayerGroup /> Group: {education.group}
                 </span>
                 <span className="badge badge-secondary flex items-center gap-2 h-fit">
-                  <MdGrade />
-                  GPA: {education?.gpa}
+                  <MdGrade /> GPA: {education.gpa}
+                </span>
+                <span className="badge badge-secondary flex items-center gap-2 h-fit">
+                  Board: {education.board}
                 </span>
               </div>
-              <h5 className="flex items-center gap-2 font-bold">
+
+              <h5 className="flex items-center gap-2 font-bold mt-2">
                 <FaAward />
                 Key Achievements
               </h5>
-              <ul className="list-disc list-inside">
+              <ul className="list-disc list-inside space-y-1">
                 {education.key_achievements.map((achievement, index) => (
                   <li key={index}>{achievement}</li>
                 ))}
